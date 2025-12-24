@@ -136,11 +136,14 @@ ServerEvents.recipes(event => {
         ]
     )
 
+    //This is the recipe for virtual veins
+    //failChance, if the excavator tries to dig a block, it will use this probability to determine whether it fails
+    //If the mine fails, resources will be obtained from Spoil, and if successful, resources will be obtained from ore
     MineralMixBuilder.builder()
-        .dimensionOverworld()
-        .ore("minecraft:diamond_block", 1)
-        .addOverworldSpoils()
-        .weight(20)
+        .dimensionOverworld()//This vein only spawns in the Overworld
+        .ore("minecraft:diamond_block", 1)//Add a successful product, followed by the specific gravity of this product
+        .addOverworldSpoils()//Add the main world generic by-product
+        .weight(20)//weight
         .failChance(0.1)
         .build(event, "super_diamond")
 
