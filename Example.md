@@ -152,7 +152,7 @@ ServerEvents.recipes(event => {
 })
 
 IEEvents.createStructure(event => {
-    event.player.sendSystemMessage(Component.empty().append(event.getMultiblock().getDisplayName()).append("已禁用"))
+    event.player.sendSystemMessage(Component.empty().append(event.getMultiblock().getDisplayName()).append(" Disabled"))
     event.setCanceled(true)
 })
 
